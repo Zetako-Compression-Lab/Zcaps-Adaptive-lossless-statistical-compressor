@@ -1,20 +1,17 @@
 # ZCaps
 
-### Adaptive lossless compression for modern data infrastructure
+ZCaps is Zetako's proprietary lossless compression engine for structured, machine-generated and scientific data. It supports selective range reads and parallel processing for storage and retrieval workflows.
 
-> **ZCaps is Zetako's proprietary lossless compression engine for structured, machine-generated and scientific data.**
+[Product page](https://zetako.ai/products/zcaps) · [All benchmarks](docs/BENCHMARKS.md) · [Open ZMDC corpus](https://github.com/Zetako-Compression-Lab/zetako-modern-data-corpus)
 
-ZCaps is developed by **Zetako Compression Lab** as a general-purpose compression layer focused on compression density, exact reconstruction, selective and random access, and modern server workloads.
+## November 2026 benchmarks
 
-[![Lossless](https://img.shields.io/badge/compression-lossless-0A7D5A)](#lossless)
-[![Benchmarks](https://img.shields.io/badge/benchmarks-public-4B5DFF)](docs/BENCHMARKS.md)
-[![Implementation](https://img.shields.io/badge/core-proprietary-555555)](#public-results-private-implementation)
+| Test date | Workload | Result |
+| --- | --- | --- |
+| **19 Nov** | Four telecom CSV inputs | ZCaps archives were **26.4%–29.8% smaller** than the Zstandard level 6 single-stream baseline. Zstandard restored the separate 285 MB load-test file faster. |
+| **12 Nov** | All 13 files in the frozen ZMDC-1G v1.0 corpus | **150.4 MB** with ZCaps and **182.1 MB** with Zstandard. Zstandard encoded and restored faster under the tested settings. |
 
-**Website:** https://zetako.ai/products/zcaps  
-**Benchmark index:** [docs/BENCHMARKS.md](docs/BENCHMARKS.md)  
-**Modern data corpus:** https://github.com/Zetako-Compression-Lab/zetako-modern-data-corpus
-
----
+[November benchmark report](docs/NOVEMBER-2026-BENCHMARKS.md) · [Earlier reference benchmarks](#earlier-reference-benchmarks)
 
 ## What ZCaps is built for
 
@@ -58,9 +55,11 @@ This is a product direction, not a claim that ZCaps is already a complete databa
 
 ---
 
-# Benchmark highlights
+## Earlier reference benchmarks
 
-## 1 GB modern-data corpus → 150.05 MB
+### Original ZMDC-1G comparison · 150.05 MB
+
+The 150.05 MB result comes from the original multi-codec comparison. The November run above used a different ZCaps configuration and a separate timing protocol.
 
 On the frozen **ZMDC-1G v1** corpus, ZCaps produced the smallest aggregate output among the tested configurations.
 
@@ -85,7 +84,7 @@ The ZMDC corpus was frozen before the codec comparison and is published independ
 
 ---
 
-## 41.1 GiB heterogeneous corpus
+### 41.1 GiB heterogeneous corpus
 
 A broader campaign covered **1,663 files across 25 corpora**, including genomic data, JSON, structured text, medical imaging, object meshes, text, binary data, audio and raw video.
 
@@ -101,7 +100,7 @@ At level 12, **41.1 GiB was reduced to approximately 6.09 GiB**.
 
 ---
 
-## Genomics and scientific data
+### Genomics and scientific data
 
 A separate scientific-data campaign covered **30 large datasets**, three ZCaps levels, **90 compression runs** and **270 targeted 4 MiB extraction runs** on an Intel Core i9-13980HX laptop with NVMe storage.
 
@@ -128,7 +127,7 @@ This campaign used a separate ZCaps build from the current ZMDC V12 comparison a
 
 ---
 
-## Parallel workload scaling
+### Parallel workload scaling
 
 On the frozen ZMDC-1G batch, processing independent files concurrently increased aggregate throughput without changing the compression ratio.
 
@@ -148,7 +147,7 @@ This is **multi-file workload scaling**, not a claim that the current V12 build 
 
 ---
 
-## Historical reference
+### Historical reference
 
 Zetako Compression Lab also maintains a reconstructed historical ZCaps reference as a research baseline. It completed a 50-file suite with exact round trips and achieved **71.34% aggregate space reduction**, but at much lower throughput than the modern line.
 
