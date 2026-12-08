@@ -8,6 +8,7 @@ Results from different campaigns are kept separate because hardware, workloads a
 
 | Campaign | Scope | Headline |
 |---|---|---|
+| [November 2026 campaigns](NOVEMBER-2026-BENCHMARKS.md) | Telecom CSV archives and a separate run on the frozen ZMDC corpus | **26.4%–29.8%** smaller telecom archives and **17.4%** smaller ZMDC archives than the tested Zstandard baselines |
 | [ZMDC-1G modern data](ZMDC-1G.md) | 1.00 GB, 9 modern workload families | **150.05 MB** aggregate output; ZCaps led **7 of 9** workload families |
 | [Broad 41.1 GiB corpus](GENERAL-41G.md) | 1,663 files, 25 corpora, 3 levels | **41.1 GiB → 6.09 GiB** at level 12 |
 | [Selective / random access](RANDOM-ACCESS.md) | 270 targeted 4 MiB extractions across 90 compressed archives | Exact validated ranges; measured extraction between **0.11 s and 0.75 s** |

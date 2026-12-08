@@ -173,6 +173,7 @@ Compression density never takes precedence over exact recovery.
 The benchmark documentation is organized by campaign so that results from different machines and ZCaps generations are not presented as if they came from one identical build.
 
 - [Benchmark index](docs/BENCHMARKS.md)
+- [November 2026 telecom and ZMDC benchmarks](docs/NOVEMBER-2026-BENCHMARKS.md)
 - [ZMDC-1G modern data](docs/ZMDC-1G.md)
 - [41.1 GiB broad corpus](docs/GENERAL-41G.md)
 - [Selective / random access](docs/RANDOM-ACCESS.md)
